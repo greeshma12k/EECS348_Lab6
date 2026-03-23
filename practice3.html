@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Verification</title>
+    <script>
+        function verifyPassword() {
+            var pw1 = document.getElementById("pw1").value;
+            var pw2 = document.getElementById("pw2").value;
+
+            if (pw1.length < 8) {
+                alert("Password must be at least 8 characters long.");
+            } else if (pw1 !== pw2) {
+                alert("Passwords do not match.");
+            } else {
+                alert("Passwords match!");
+            }
+        }
+    </script>
+</head>
+<body>
+
+<h2>Password Verification</h2>
+
+<label>Password:</label>
+<input type="password" id="pw1"><br><br>
+
+<label>Re-enter Password:</label>
+<input type="password" id="pw2"><br><br>
+
+<button onclick="verifyPassword()">Verify</button>
+
+</body>
+</html>

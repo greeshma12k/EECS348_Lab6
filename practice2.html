@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Font Control</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            text-align: center;
+            padding: 30px;
+        }
+        #text {
+            width: 60%;
+            margin: 20px auto;
+            padding: 15px;
+            border: 3px solid black;
+            font-size: 16pt;
+            color: black;
+            background-color: white;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        input {
+            padding: 5px;
+            margin: 3px;
+            width: 50px;
+        }
+        label {
+            font-weight: bold;
+        }
+        .section {
+            margin: 20px 0;
+        }
+    </style>
+    <script>
+        function updateStyle() {
+            // Paragraph color
+            var rText = document.getElementById("rText").value || 0;
+            var gText = document.getElementById("gText").value || 0;
+            var bText = document.getElementById("bText").value || 0;
+
+            // Border color
+            var rBorder = document.getElementById("rBorder").value || 0;
+            var gBorder = document.getElementById("gBorder").value || 0;
+            var bBorder = document.getElementById("bBorder").value || 0;
+
+            var width = document.getElementById("width").value || 3;
+
+            // Validate RGB values
+            rText = Math.min(Math.max(rText,0),255);
+            gText = Math.min(Math.max(gText,0),255);
+            bText = Math.min(Math.max(bText,0),255);
+
+            rBorder = Math.min(Math.max(rBorder,0),255);
+            gBorder = Math.min(Math.max(gBorder,0),255);
+            bBorder = Math.min(Math.max(bBorder,0),255);
+
+            width = Math.max(width,0);
+
+            var text = document.getElementById("text");
+            text.style.color = `rgb(${rText},${gText},${bText})`;
+            text.style.borderColor = `rgb(${rBorder},${gBorder},${bBorder})`;
+            text.style.borderWidth = width + "px";
+            text.style.borderStyle = "solid";
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>CSS Font Control</h2>
+
+<p id="text">
+This is a sample paragraph. You can change its text color, border color, and border width using the inputs below.
+</p>
+
+<div class="section">
+    <h3>Paragraph Color (RGB)</h3>
+    <label>R:</label><input type="number" id="rText" min="0" max="255" oninput="updateStyle()">
+    <label>G:</label><input type="number" id="gText" min="0" max="255" oninput="updateStyle()">
+    <label>B:</label><input type="number" id="bText" min="0" max="255" oninput="updateStyle()">
+</div>
+
+<div class="section">
+    <h3>Border Color (RGB)</h3>
+    <label>R:</label><input type="number" id="rBorder" min="0" max="255" oninput="updateStyle()">
+    <label>G:</label><input type="number" id="gBorder" min="0" max="255" oninput="updateStyle()">
+    <label>B:</label><input type="number" id="bBorder" min="0" max="255" oninput="updateStyle()">
+</div>
+
+<div class="section">
+    <h3>Border Width (px)</h3>
+    <input type="number" id="width" min="0" oninput="updateStyle()">
+    <button onclick="updateStyle()">Apply Changes</button>
+</div>
+
+</body>
+</html>
